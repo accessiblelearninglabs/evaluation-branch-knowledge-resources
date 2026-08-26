@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════════════════
+  KNOWLEDGE RESOURCE TEMPLATE — LINEAR
+  Template version 1.0.0 — themed for: Evaluation
+
+  Pair file: index.html (same content, tabs, JS)
+  No JavaScript. One column. Every section visible in reading order.
+  Set the branch by changing data-branch on <html> below.
+  Every block you edit is marked EDIT.
+
+  The content of this file must match the interactive file word for word.
+  It is a different presentation of the same resource, not a summary of it.
+  ═══════════════════════════════════════════════════════════════════════════
+-->
+<html lang="en" data-branch="eval">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+
+<!-- EDIT — same title as the interactive file -->
+<title>Knowledge Resource Template — Evaluation</title>
+<!-- EDIT — same description as the interactive file -->
+<meta name="description" content="A reusable linear template for knowledge resources on the Evaluation branch, built to WCAG 2.2 Level AA. The placeholder content is the instruction manual for the template.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap">
+
+<style>
+/* ══════════════════════════════════════════════════════════════════════════
+   1. TOKENS — shared block, identical in both templates. Do not edit per page.
+   Contrast ratios below are measured against the surface each token is used
+   on. Every text token clears WCAG 1.4.3 (4.5:1); every control boundary
+   clears 1.4.11 (3:1).
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  /* surfaces */
+  --paper:#ffffff;
+  --surface:#f5f6f7;
+  --sunk:#eaecee;
+
+  /* ink — ratios on --paper / --sunk */
+  --ink:#303e44;        /* 11.06 / 9.34 — headings, emphasis */
+  --ink-mid:#4f6068;    /*  6.55 / 5.53 — body copy */
+  --ink-muted:#576a73;  /*  5.65 / 4.77 — labels, captions, metadata */
+  --on-branch:#ffffff;
+
+  /* rules */
+  --rule:#d5dde1;       /* 1.38 — decorative hairlines ONLY, never a control edge */
+  --rule-strong:#7b8990;/* 3.61 — edges of buttons, inputs, focusable cards */
+
+  /* branch identity — see §2. --branch is non-text (bars, dots, edges);
+     --branch-text is the text-safe variant. Never swap them. */
+  --branch:#8a6a60;
+  --branch-text:#88685f;
+  --wash:color-mix(in srgb, var(--branch) 8%, var(--paper));
+
+  /* focus */
+  --focus:#303e44;
+  --focus-halo:#ffffff;
+
+  /* scale */
+  --measure:66ch;
+  --shell:min(100% - 2.5rem, 48rem);
+  --r:8px;
+  --r-sm:5px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+
+  --sans:"Asap",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+/* ── 2. BRANCH THEMES ──────────────────────────────────────────────────────
+   Colours are the landscape map's own. Where the map colour fell below 4.5:1
+   as text, a darkened text variant is supplied; the map colour is kept for
+   non-text use so the two surfaces still read as the same branch. */
+[data-branch="trunk"] {--branch:#55666e;--branch-text:#55666e;}
+[data-branch="access"]{--branch:#8a6a60;--branch-text:#88685f;}
+[data-branch="epist"] {--branch:#7a5c6b;--branch-text:#7a5c6b;}
+[data-branch="eval"]  {--branch:#41697a;--branch-text:#41697a;}
+[data-branch="hr"]    {--branch:#3f5570;--branch-text:#3f5570;}
+[data-branch="hwe"]   {--branch:#2e5f8a;--branch-text:#2e5f8a;}
+[data-branch="kmb"]   {--branch:#47607a;--branch-text:#47607a;}
+[data-branch="lxd"]   {--branch:#4c6b66;--branch-text:#4c6b66;}
+[data-branch="lsd"]   {--branch:#6d6550;--branch-text:#6d6550;}
+[data-branch="public"]{--branch:#5b7d8c;--branch-text:#557482;}
+[data-branch="udl"]   {--branch:#635f7a;--branch-text:#635f7a;}
+
+/* ── 3. RESET & BASE ─────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:1.0625rem;
+  line-height:1.7;                     /* slightly looser: long-form reading */
+  color:var(--ink-mid);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,ul,ol,dl,figure,blockquote{margin:0;}
+/* Form controls take a UA font unless told otherwise, so route them through
+   the same stack as everything else. Without this, radios, buttons, legends
+   and any field added later render in Arial. */
+button,input,select,textarea,optgroup,legend{font:inherit;}
+img,svg{max-width:100%;height:auto;}
+:target{scroll-margin-top:2rem;}
+
+:focus{outline:none;}
+:focus-visible{
+  outline:3px solid var(--focus);
+  outline-offset:2px;
+  border-radius:2px;
+  box-shadow:0 0 0 6px var(--focus-halo);
+}
+
+h1,h2,h3,h4{color:var(--ink);line-height:1.22;text-wrap:balance;font-weight:600;}
+h1{font-size:clamp(1.75rem,1.3rem + 1.9vw,2.4rem);letter-spacing:-.015em;font-weight:700;}
+h2{font-size:clamp(1.375rem,1.2rem + .7vw,1.6rem);letter-spacing:-.01em;}
+h3{font-size:1.125rem;}
+h4{font-size:1rem;}
+p{max-width:var(--measure);}
+p + p{margin-top:.85em;}
+
+a{color:var(--branch-text);text-underline-offset:.18em;text-decoration-thickness:1px;}
+a:hover{text-decoration-thickness:2px;}
+
+strong,b{color:var(--ink);font-weight:600;}
+code{font-family:var(--sans);font-size:.94em;font-weight:600;letter-spacing:.04em;
+  background:var(--sunk);padding:.1em .38em;border-radius:3px;color:var(--ink);}
+
+.shell{width:var(--shell);margin-inline:auto;}
+.eyebrow{font-size:.8125rem;font-weight:600;letter-spacing:.13em;word-spacing:.14em;text-transform:uppercase;
+  color:var(--branch-text);margin:0 0 .7rem;}
+.label{font-size:.8125rem;font-weight:700;letter-spacing:.1em;word-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-muted);display:block;margin-bottom:.5rem;}
+.lede{font-size:1.1875rem;line-height:1.55;color:var(--ink-mid);max-width:38em;}
+.rule{border:0;border-top:1px solid var(--rule);margin:2.5rem 0;}
+
+/* ── 4. SKIP LINKS ───────────────────────────────────────────────────────── */
+.skips{position:absolute;top:0;left:0;z-index:200;}
+.skips ul{list-style:none;margin:0;padding:0;display:flex;gap:.5rem;}
+.skips a{
+  position:absolute;left:-9999px;
+  display:inline-block;white-space:nowrap;
+  background:var(--ink);color:var(--paper);text-decoration:none;
+  font-size:.9375rem;font-weight:600;padding:.7rem 1.1rem;border-radius:0 0 var(--r-sm) 0;
+}
+.skips a:focus{position:static;}
+
+/* ── 5. MASTHEAD — identical to the interactive template ─────────────────── */
+.masthead{background:var(--paper);border-bottom:1px solid var(--rule);}
+.masthead .shell{padding:2.5rem 0 2rem;}
+.masthead h1{margin-bottom:.75rem;max-width:20ch;}
+.brandbar{height:3px;width:3.5rem;background:var(--branch);border-radius:2px;margin-bottom:1.5rem;}
+.orient{
+  margin-top:1.75rem;background:var(--wash);
+  border:1px solid var(--rule);border-left:3px solid var(--branch);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  padding:1rem 1.15rem;font-size:.9375rem;max-width:var(--measure);
+}
+.orient p{max-width:none;}
+.orient p + p{margin-top:.6rem;}
+
+/* ── 6. CONTENTS ─────────────────────────────────────────────────────────── */
+main .shell{padding:2.75rem 0 5rem;}
+#contents{
+  background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);
+  padding:1.4rem 1.6rem;margin-bottom:3rem;
+}
+#contents h2{font-size:.8125rem;font-weight:700;letter-spacing:.1em;word-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-muted);margin-bottom:.9rem;}
+#contents ol{margin:0;padding-left:1.4rem;}
+#contents > ol > li{margin-bottom:.55rem;font-weight:600;color:var(--ink);}
+#contents ul{list-style:disc;margin:.3rem 0 0;padding-left:1.1rem;}
+#contents ul li{font-weight:400;font-size:.9375rem;margin-bottom:.15rem;}
+#contents a{color:inherit;text-decoration:none;
+  display:inline-block;padding:.15rem 0;min-height:1.5rem;}
+#contents a:hover{text-decoration:underline;color:var(--branch-text);}
+#contents ul a{color:var(--ink-mid);}
+
+/* ── 7. SECTIONS ─────────────────────────────────────────────────────────── */
+.section{max-width:var(--measure);}
+.section + .section{margin-top:3.5rem;padding-top:3rem;border-top:1px solid var(--rule);}
+.section > h2{margin-bottom:.5rem;}
+.section > .section-lede{margin-bottom:2rem;}
+.section-count{font-size:.8125rem;font-weight:700;letter-spacing:.1em;word-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-muted);display:block;margin-bottom:.55rem;}
+.section h3{margin-top:2rem;margin-bottom:.5rem;}
+.section h4{margin-top:1.5rem;margin-bottom:.35rem;}
+
+/* ── 8. CARD LIST — a definition list in linear form, not a grid ─────────── */
+.deflist{margin:1.5rem 0;border-top:1px solid var(--rule);}
+.deflist > div{padding:1.1rem 0;border-bottom:1px solid var(--rule);}
+.deflist h3{margin-top:0;font-size:1.0625rem;margin-bottom:.3rem;}
+.deflist .kindtag{display:block;font-size:.8125rem;font-weight:600;letter-spacing:.08em;
+  word-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:.3rem;}
+.deflist p{font-size:.9375rem;}
+
+/* ── 9. CALLOUT — identical to the interactive template ──────────────────── */
+.callout{
+  background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);
+  padding:1.15rem 1.3rem;margin:1.75rem 0;font-size:.9375rem;max-width:var(--measure);
+}
+.callout.accent{background:var(--wash);border-left:3px solid var(--branch);
+  border-radius:0 var(--r) var(--r) 0;}
+.callout p{max-width:none;}
+.callout .label{color:var(--branch-text);}
+
+/* ── 10. STAGES — open headings, not disclosure widgets ──────────────────── */
+.stage-block{margin:1.75rem 0 0;padding-left:1.5rem;border-left:3px solid var(--branch);}
+.stage-block h3{margin-top:0;display:flex;align-items:baseline;gap:.6rem;}
+.stage-block h3 .n{color:var(--branch-text);font-weight:700;font-size:.9375rem;
+  letter-spacing:.06em;text-transform:uppercase;flex:0 0 auto;}
+.stage-block .stage-sub{font-size:.9375rem;color:var(--ink-muted);margin-bottom:.7rem;}
+.stage-block p{font-size:.9375rem;}
+.produces{background:var(--surface);border-radius:var(--r-sm);padding:.85rem 1rem;
+  margin-top:.85rem;}
+.produces ul{margin:.4rem 0 0;padding-left:1.15rem;font-size:.9375rem;}
+.produces li + li{margin-top:.25rem;}
+
+/* ── 11. Q&A — identical to the interactive template ─────────────────────── */
+.qa{margin:1.5rem 0;border-top:1px solid var(--rule);}
+.qa > div{padding:1.15rem 0;border-bottom:1px solid var(--rule);}
+.qa h3{margin-top:0;font-size:1.0625rem;margin-bottom:.3rem;}
+.qa .q{display:block;font-size:.9375rem;font-style:italic;color:var(--branch-text);
+  margin-bottom:.5rem;}
+.qa p{font-size:.9375rem;}
+
+/* ── 12. OUTCOME LISTS — stacked, not columns ────────────────────────────── */
+.outcomes{list-style:none;margin:1rem 0 0;padding:0;}
+.outcomes li{display:flex;gap:.7rem;margin-bottom:.9rem;font-size:.9375rem;}
+.outcomes li::before{content:"";flex:0 0 3px;background:var(--branch);border-radius:2px;
+  align-self:stretch;}
+.outcomes li b{display:block;color:var(--ink);}
+
+/* ── 13. REFLECTION — questions and all bands, no scoring ────────────────── */
+.qlist{margin:1.5rem 0;counter-reset:rq;list-style:none;padding:0;}
+.qlist > li{border:1px solid var(--rule);border-radius:var(--r);padding:1.15rem 1.3rem;
+  margin-bottom:.75rem;}
+.qlist h4{margin:0 0 .35rem;font-size:1.0625rem;}
+.qlist h4::before{counter-increment:rq;content:"Question " counter(rq) " · ";
+  color:var(--ink-muted);font-weight:600;font-size:.9375rem;letter-spacing:.04em;}
+.qlist .hint{font-size:.9375rem;color:var(--ink-muted);margin-bottom:.7rem;}
+.qlist ul{margin:0;padding-left:1.2rem;font-size:.9375rem;}
+.qlist ul li{margin-bottom:.2rem;}
+.band{border:1px solid var(--rule);border-left:3px solid var(--branch);
+  border-radius:0 var(--r) var(--r) 0;padding:1.1rem 1.3rem;margin-bottom:.75rem;
+  background:var(--wash);}
+.band h4{margin:0 0 .35rem;font-size:1.0625rem;}
+.band p{font-size:.9375rem;}
+
+/* ── 14. SOURCES — identical to the interactive template ─────────────────── */
+.srcgroup{margin:1.75rem 0;}
+.srcgroup > h3{margin-top:0;padding-bottom:.5rem;border-bottom:1px solid var(--rule);
+  margin-bottom:1rem;}
+.src{padding:.85rem 0;border-bottom:1px solid var(--rule);font-size:.9375rem;}
+.src:last-child{border-bottom:0;}
+.src .kind{display:block;font-size:.8125rem;font-weight:600;letter-spacing:.08em;
+  word-spacing:.14em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:.25rem;}
+.src p{max-width:none;}
+.src cite{font-style:italic;}
+.ext::after{content:"";display:inline-block;width:.68em;height:.68em;margin-left:.3em;
+  background:currentColor;vertical-align:-.02em;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 11.6 11.6 5M6 4.6h5.4V10' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 11.6 11.6 5M6 4.6h5.4V10' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;}
+
+/* ── 15. BACK TO CONTENTS ────────────────────────────────────────────────── */
+.backlink{display:inline-block;margin-top:3rem;font-size:.9375rem;font-weight:600;
+  min-height:2.75rem;padding:.7rem 0;}
+
+/* ── 16. FOOTER — identical to the interactive template ──────────────────── */
+.pagefoot{border-top:1px solid var(--rule);background:var(--surface);}
+.pagefoot .shell{padding:2rem 0 3rem;}
+.pagefoot p{font-size:.9375rem;color:var(--ink-muted);}
+.pagefoot p + p{margin-top:.7rem;}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;font-size:.875rem;
+  color:var(--ink-muted);margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--rule);}
+.meta > span{white-space:nowrap;}
+
+/* ── 17. USER PREFERENCES — identical to the interactive template ────────── */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+@media (prefers-contrast:more){
+  :root{--rule:#5a6a72;--rule-strong:#3d4a51;--ink-mid:#2b383e;--ink-muted:#33424a;}
+}
+@media (forced-colors:active){
+  .callout,.band,.qlist > li,.deflist > div{border:1px solid CanvasText;}
+  .brandbar,.outcomes li::before,.stage-block{forced-color-adjust:none;}
+  :focus-visible{outline-color:Highlight;}
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#161d21;--surface:#1e262a;--sunk:#263035;
+    --ink:#e8edef;      /* 14.44 on --paper */
+    --ink-mid:#c3ced3;  /* 10.63 */
+    --ink-muted:#a3b2b9;/*  7.81 */
+    --rule:#33414a;--rule-strong:#7e8f98;
+    --focus:#e8edef;--focus-halo:#161d21;
+    --on-branch:#161d21;
+    --branch-text:color-mix(in srgb, #e8edef 58%, var(--branch));
+    --wash:color-mix(in srgb, var(--branch) 22%, var(--paper));
+  }
+}
+
+/* ── 18. PRINT ───────────────────────────────────────────────────────────── */
+@media print{
+  .skips,.backlink{display:none !important;}
+  body{font-size:11pt;color:#000;background:#fff;}
+  #contents{break-after:page;}
+  .section + .section{break-before:page;border-top:0;padding-top:0;}
+  h2,h3{break-after:avoid;}
+  .callout,.band,.qlist > li,.stage-block{break-inside:avoid;}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all;}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="skips" aria-label="Skip links">
+  <ul>
+    <li><a href="#main">Skip to main content</a></li>
+    <li><a href="#contents">Skip to contents</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ MASTHEAD ═══════════════ -->
+<header class="masthead">
+  <div class="shell">
+    <div class="brandbar" aria-hidden="true"></div>
+
+    <!-- EDIT — must match the interactive file exactly -->
+    <p class="eyebrow">Evaluation · Knowledge resource</p>
+    <h1>Knowledge Resource Template</h1>
+    <p class="lede">A reusable structure for publishing a node from the Evaluation branch as a pair of web
+      pages — one interactive, one linear — that meet WCAG 2.2 Level AA before a
+      single word of content is written.</p>
+
+    <div class="orient">
+      <p><strong>Who this is for.</strong> Anyone building a knowledge resource for
+        the Evaluation branch. This copy is already themed and wired for that branch, so start by
+        replacing the title above, then work through every block marked
+        <code>EDIT</code>. The branch page is at
+        <a href="https://www.andrearobin.com/evaluation">andrearobin.com/evaluation</a>.</p>
+      <p><strong>This is the linear version.</strong> All content is in one column, in
+        reading order, with no tabs, no disclosure widgets, and no scripting. An
+        <a href="./">interactive version</a> presents
+        the same content in tabbed sections. Neither version is a summary of the other.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="shell">
+
+  <!-- ═══════════ CONTENTS ═══════════
+       EDIT — mirror the headings below. Sub-entries are optional; use them
+       where a section has more than about four subheadings. -->
+  <nav id="contents" aria-labelledby="contents-h">
+    <h2 id="contents-h">Contents</h2>
+    <ol>
+      <li><a href="#foundations">Foundations</a></li>
+      <li><a href="#process">Process</a>
+        <ul>
+          <li><a href="#stage-1">Stage 1 · Stage title, as an action</a></li>
+          <li><a href="#stage-2">Stage 2 · Every stage keeps the same shape</a></li>
+          <li><a href="#stage-3">Stage 3 · Stages are open in this version</a></li>
+        </ul>
+      </li>
+      <li><a href="#decisions">Decisions</a></li>
+      <li><a href="#competencies">Competencies</a></li>
+      <li><a href="#outcomes">Outcomes</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+
+  <!-- ═══════════ 1 · FOUNDATIONS ═══════════ -->
+  <section class="section" id="foundations" aria-labelledby="h-foundations">
+    <span class="section-count">Section one of seven</span>
+    <h2 id="h-foundations">Foundations</h2>
+    <p class="section-lede">What this section is for: naming the bodies of knowledge the
+      resource stands on, so a reader can judge the work before they take it up.</p>
+
+    <h3>Write this section last</h3>
+    <p>Foundations are what you find you relied on, not what you meant to. Draft the
+      process, decisions and outcomes first, then come back and name the disciplines
+      those sections actually drew from. Anything you name here must appear again in
+      <a href="#sources">Sources</a> with a citation. If it has no citation, it is not
+      a foundation — cut it.</p>
+
+    <h3>Use between four and ten entries</h3>
+    <p>Order them by how load-bearing each one is, heaviest first. Fewer than four
+      usually means the node is a sub-topic of something else on the map. More than ten
+      usually means two nodes have been folded into one.</p>
+
+    <div class="deflist">
+      <!-- EDIT — one block per foundation, same text as the interactive cards. -->
+      <div>
+        <span class="kindtag">Discipline</span>
+        <h3>Name of the field</h3>
+        <p>One or two sentences on what this field contributes that the others cannot.
+          Not a definition of the field — a statement of its job in this resource.</p>
+      </div>
+      <div>
+        <span class="kindtag">Discipline</span>
+        <h3>Name of the field</h3>
+        <p>Keep every entry to roughly the same length. Uneven entries read as a ranking
+          when they are not one.</p>
+      </div>
+      <div>
+        <span class="kindtag">Discipline</span>
+        <h3>Name of the field</h3>
+        <p>The tag is a category, not a label for the entry. Use it for the kind of thing
+          this is: Discipline, Framework, Standard, Method.</p>
+      </div>
+    </div>
+
+    <div class="callout accent">
+      <span class="label">Optional block</span>
+      <p><strong>The cross-cutting thread.</strong> If one idea runs through every
+        foundation above, say so here in three or four sentences. If no single thread
+        holds, delete this block rather than inventing one.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 2 · PROCESS ═══════════ -->
+  <section class="section" id="process" aria-labelledby="h-process">
+    <span class="section-count">Section two of seven</span>
+    <h2 id="h-process">Process</h2>
+    <p class="section-lede">What this section is for: showing how the work is actually
+      done, in the order it is done, so the reader can locate themselves in it.</p>
+
+    <p>Use numbered stages only when order carries information the reader needs. If the
+      steps can be taken in any sequence, they are not stages — move them into
+      <a href="#decisions">Decisions</a> and delete this section's numbering. Five to
+      eight stages is the workable range.</p>
+
+    <!-- EDIT — one block per stage. Text identical to the interactive file. -->
+    <div class="stage-block" id="stage-1">
+      <h3><span class="n">Stage 1</span> Stage title, as an action</h3>
+      <p class="stage-sub">The condition that makes this stage necessary</p>
+      <p>Two or three short paragraphs. Write what the practitioner does, in the active
+        voice, in the order they do it. Name the judgement call inside the stage — the
+        thing that separates doing this well from doing it at all.</p>
+      <div class="produces">
+        <span class="label">This stage produces</span>
+        <ul>
+          <li>A named artefact, not an abstraction</li>
+          <li>Another named artefact</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stage-block" id="stage-2">
+      <h3><span class="n">Stage 2</span> Every stage keeps the same shape</h3>
+      <p class="stage-sub">Prose, then a "this stage produces" list</p>
+      <p>Consistency across stages is what lets a reader skim. If one stage has no
+        tangible output, that is a signal it belongs inside an adjacent stage rather than
+        standing alone.</p>
+      <div class="produces">
+        <span class="label">This stage produces</span>
+        <ul>
+          <li>A decision that later stages depend on</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stage-block" id="stage-3">
+      <h3><span class="n">Stage 3</span> Stages are open in this version</h3>
+      <p class="stage-sub">The same content, laid out differently</p>
+      <p>In the interactive template these are disclosure widgets. Write the text once,
+        paste it into both files. Never shorten it for one format.</p>
+      <div class="produces">
+        <span class="label">This stage produces</span>
+        <ul>
+          <li>Two files whose content is verifiably identical</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3 · DECISIONS ═══════════ -->
+  <section class="section" id="decisions" aria-labelledby="h-decisions">
+    <span class="section-count">Section three of seven</span>
+    <h2 id="h-decisions">Decisions</h2>
+    <p class="section-lede">What this section is for: surfacing the choices that shape the
+      work, phrased as questions a practitioner has to answer for themselves.</p>
+
+    <p>Each entry is a heading, a question, and an answer. The question is the point —
+      it is what the reader carries back to their own project. Write questions that a
+      thoughtful practitioner could answer either way; if there is only one defensible
+      answer, it is a rule, not a decision, and belongs in
+      <a href="#process">Process</a>. Four to eight entries.</p>
+
+    <div class="qa">
+      <!-- EDIT -->
+      <div>
+        <h3>Short name for the decision</h3>
+        <span class="q">The question, written the way a practitioner would ask it?</span>
+        <p>What hangs on the answer, and what each way of answering costs. Two to four
+          sentences. Do not resolve it for the reader unless the evidence genuinely
+          resolves it — then say so and cite the source in
+          <a href="#sources">Sources</a>.</p>
+      </div>
+      <div>
+        <h3>Short name for the decision</h3>
+        <span class="q">The question, written the way a practitioner would ask it?</span>
+        <p>Keep the answers roughly even in length. A decision with three times the prose
+          of its neighbours reads as the only one that matters.</p>
+      </div>
+      <div>
+        <h3>Short name for the decision</h3>
+        <span class="q">The question, written the way a practitioner would ask it?</span>
+        <p>If two decisions always get answered together, they are one decision. Merge
+          them.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 4 · COMPETENCIES ═══════════ -->
+  <section class="section" id="competencies" aria-labelledby="h-competencies">
+    <span class="section-count">Section four of seven</span>
+    <h2 id="h-competencies">Competencies</h2>
+    <p class="section-lede">What this section is for: stating what a person must be able
+      to do to practise this, so the resource can be used for hiring, scoping, or
+      self-assessment.</p>
+
+    <p>Write each as a capability, not a topic: "can separate the competency from the
+      method of demonstrating it," not "understands assessment." Six to ten entries.
+      Each one should map onto something in <a href="#process">Process</a> — if it does
+      not, either the competency is unused or the process is incomplete.</p>
+
+    <div class="deflist">
+      <!-- EDIT -->
+      <div>
+        <h3>Capability, phrased as a verb</h3>
+        <p>One or two sentences describing what someone with this capability produces
+          that someone without it does not.</p>
+      </div>
+      <div>
+        <h3>Capability, phrased as a verb</h3>
+        <p>Avoid dispositions — "is empathetic," "is detail-oriented." They cannot be
+          observed, taught, or assessed, so they cannot be competencies.</p>
+      </div>
+      <div>
+        <h3>Capability, phrased as a verb</h3>
+        <p>Name the tools or standards the capability requires, if any. That is what
+          makes it checkable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ 5 · OUTCOMES ═══════════ -->
+  <section class="section" id="outcomes" aria-labelledby="h-outcomes">
+    <span class="section-count">Section five of seven</span>
+    <h2 id="h-outcomes">Outcomes</h2>
+    <p class="section-lede">What this section is for: separating what the work produces
+      soon from what it changes over time, so neither is oversold.</p>
+
+    <p>Two groups, because the two kinds of claim carry different evidential weight.
+      Short-term outcomes are things you can point at within a project. Longer-term
+      change is what the evidence suggests follows, and it should be phrased with the
+      hedging the evidence actually supports.</p>
+
+    <h3 id="short-term">Within the project</h3>
+    <ul class="outcomes">
+      <!-- EDIT -->
+      <li><span><b>A concrete outcome</b>What it looks like when it has happened, in one
+        sentence.</span></li>
+      <li><span><b>A concrete outcome</b>Prefer outcomes someone else could verify
+        without taking your word for it.</span></li>
+      <li><span><b>A concrete outcome</b>Three to six entries.</span></li>
+    </ul>
+
+    <h3 id="over-time">Over time</h3>
+    <ul class="outcomes">
+      <!-- EDIT -->
+      <li><span><b>A longer-arc change</b>Match the hedge to the evidence: "tends to,"
+        "in the studies available," "reported in."</span></li>
+      <li><span><b>A longer-arc change</b>Anything here that is a claim about effect
+        needs a citation in <a href="#sources">Sources</a>.</span></li>
+      <li><span><b>A longer-arc change</b>Three to six entries.</span></li>
+    </ul>
+
+    <div class="callout">
+      <span class="label">Optional block</span>
+      <p><strong>What this does not do.</strong> A short paragraph naming the limits of
+        the work. This is the most-read paragraph in most resources of this kind, and
+        leaving it out is the fastest way to lose a sceptical reader.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 6 · REFLECTION ═══════════ -->
+  <section class="section" id="reflection" aria-labelledby="h-reflection">
+    <span class="section-count">Section six of seven</span>
+    <h2 id="h-reflection">Reflection</h2>
+    <p class="section-lede">What this section is for: letting a reader locate their own
+      situation against the resource, and leave with a next step rather than a score.</p>
+
+    <p>The interactive version presents these as a short form and reveals one band. Here
+      the same questions are listed, followed by all four bands, so a reader can find
+      their own position without any scripting. Three to five questions.</p>
+
+    <h3 id="reflection-questions">Questions</h3>
+    <ol class="qlist">
+      <!-- EDIT — same questions and options as the interactive file. -->
+      <li>
+        <h4>The question, addressed to the reader's own situation</h4>
+        <p class="hint">A clarifying sentence, if the question needs one.</p>
+        <ul>
+          <li>Least established option</li>
+          <li>Emerging option</li>
+          <li>Established option</li>
+          <li>Most established option</li>
+        </ul>
+      </li>
+      <li>
+        <h4>The question, addressed to the reader's own situation</h4>
+        <p class="hint">Keep every question to the same number of options.</p>
+        <ul>
+          <li>Least established option</li>
+          <li>Emerging option</li>
+          <li>Established option</li>
+          <li>Most established option</li>
+        </ul>
+      </li>
+      <li>
+        <h4>The question, addressed to the reader's own situation</h4>
+        <p class="hint">Write options a reader can pick without embarrassment. Anything
+          that reads as a failing will be over-reported upward.</p>
+        <ul>
+          <li>Least established option</li>
+          <li>Emerging option</li>
+          <li>Established option</li>
+          <li>Most established option</li>
+        </ul>
+      </li>
+    </ol>
+
+    <h3 id="reflection-bands">Reading your answers</h3>
+    <p>Take the option you chose most often. If your answers are evenly split, read the
+      lower of the two bands.</p>
+
+    <!-- EDIT — same four bands as the interactive file. -->
+    <div class="band">
+      <h4>Name of the first band</h4>
+      <p>What this pattern of answers usually means, and the single most useful next step
+        from here. Three or four sentences. Describe the situation, never the person.</p>
+    </div>
+    <div class="band">
+      <h4>Name of the second band</h4>
+      <p>Same shape. Each band ends with one concrete next action, not a list of them.</p>
+    </div>
+    <div class="band">
+      <h4>Name of the third band</h4>
+      <p>Same shape.</p>
+    </div>
+    <div class="band">
+      <h4>Name of the fourth band</h4>
+      <p>Same shape. The top band still names a next step — there is no finished state.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 7 · SOURCES ═══════════ -->
+  <section class="section" id="sources" aria-labelledby="h-sources">
+    <span class="section-count">Section seven of seven</span>
+    <h2 id="h-sources">Sources</h2>
+    <p class="section-lede">What this section is for: making every claim in the resource
+      checkable by someone who does not trust you yet.</p>
+
+    <p>Group sources by the foundation they support, in the same order as
+      <a href="#foundations">Foundations</a>. Give each one a kind label so a reader can
+      tell a standard from a study from a practitioner text. Link only to a stable public
+      address — a publisher page, a DOI, a standards body. Do not link to a paywalled PDF
+      as the sole address for a claim.</p>
+
+    <div class="srcgroup">
+      <!-- EDIT -->
+      <h3>Foundation name, matching Section one</h3>
+
+      <div class="src">
+        <span class="kind">Standard</span>
+        <p><strong>Issuing body.</strong> <cite>Title of the standard</cite>, version and
+          year. One sentence on what it is used for here.</p>
+        <p><a class="ext" href="#" rel="noopener">stable-address.example</a></p>
+      </div>
+
+      <div class="src">
+        <span class="kind">Peer-reviewed</span>
+        <p><strong>Author, A., &amp; Author, B.</strong> "Title of the article."
+          <cite>Journal Name</cite>, volume(issue), pages, year.</p>
+      </div>
+
+      <div class="src">
+        <span class="kind">Practitioner text</span>
+        <p><strong>Author, A.</strong> <cite>Title of the book</cite>. Edition.
+          Publisher, year.</p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="label">Before publishing</span>
+      <p>Open every link in this section. A resource whose citations rot is worse than
+        one with fewer citations, because it invites a trust it can no longer carry.</p>
+    </div>
+  </section>
+
+  <p><a class="backlink" href="#contents">Back to contents</a></p>
+
+</div>
+</main>
+
+<footer class="pagefoot">
+  <div class="shell">
+    <!-- EDIT — same scope note as the interactive file -->
+    <p>This resource draws on published scholarship and professional standards in the
+      fields named in Sources. It is offered as a knowledge resource and does not
+      constitute legal, clinical, or consulting advice for any particular situation.</p>
+    <p>An <a href="./">interactive version</a> of this
+      page is available, with the same content in tabbed sections.</p>
+
+    <p class="meta">
+      <span>Andrea Robin</span>
+      <span>Evaluation branch</span>
+      <span>Version 1.0</span>
+      <span>Last reviewed <time datetime="2026-08-25">25 August 2026</time></span>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
